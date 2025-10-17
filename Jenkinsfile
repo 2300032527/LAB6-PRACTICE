@@ -6,7 +6,7 @@ pipeline {
         // ===== FRONTEND BUILD =====
         stage('Build Frontend') {
             steps {
-                dir('STUDENTAPI-REACT/lab6-practice') {
+                dir('STUDENTAPI-REACT') {
                     bat 'npm install'
                     bat 'npm run build'
                 }
@@ -16,7 +16,7 @@ pipeline {
         // ===== FRONTEND DEPLOY =====
         stage('Deploy Frontend to Tomcat') {
             steps {
-                dir('STUDENTAPI-REACT/lab6-practice') {
+                
                     bat '''
                     if exist "C:\\Program Files\\Apache Software Foundation\\Tomcat 10.1\\webapps\\reactstudentapi" (
                         rmdir /S /Q "C:\\Program Files\\Apache Software Foundation\\Tomcat 10.1\\webapps\\reactstudentapi"
@@ -24,7 +24,7 @@ pipeline {
                     mkdir "C:\\Program Files\\Apache Software Foundation\\Tomcat 10.1\\webapps\\reactstudentapi"
                     xcopy /E /I /Y dist\\* "C:\\Program Files\\Apache Software Foundation\\Tomcat 10.1\\webapps\\reactstudentapi"
                     '''
-                }
+                
             }
         }
 
